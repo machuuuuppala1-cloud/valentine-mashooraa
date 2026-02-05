@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>For Mashoora 💖</title>
+  <style>
+    /* Basic Reset */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(to right, #ff758c, #ff7eb3);
+      background-size: 400% 400%;
+      animation: gradientAnimation 10s ease infinite;
+      color: white;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      overflow: hidden;
+    }
+
+    /* Smooth Background Animation */
+    @keyframes gradientAnimation {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    .container {
+      opacity: 0;
+      animation: fadeIn 2s ease-in-out forwards;
+    }
+
+    /* Fade In Animation */
+    @keyframes fadeIn {
+      0% { opacity: 0; }
+      100% { opacity: 1; }
+    }
+
+    h1 {
+      font-size: 2.5em;
+      margin-bottom: 20px;
+      font-family: 'Cursive', sans-serif;
+      color: #ff99cc;
+    }
+
+    h2 {
+      font-size: 2em;
+      font-weight: bold;
+      margin-bottom: 30px;
+      font-family: 'Cursive', sans-serif;
+      color: #ffffff;
+      animation: slideUp 1s ease-out;
+    }
+
+    /* Slide Up Animation */
+    @keyframes slideUp {
+      0% { transform: translateY(20px); opacity: 0; }
+      100% { transform: translateY(0); opacity: 1; }
+    }
+
+    button {
+      padding: 20px 40px;
+      font-size: 18px;
+      border: none;
+      border-radius: 50px;
+      margin: 20px;
+      cursor: pointer;
+      transition: transform 0.3s ease, background-color 0.3s ease;
+      background-color: #00ff99;
+      color: white;
+      font-weight: bold;
+      box-shadow: 0 8px 15px rgba(0, 255, 153, 0.6);
+    }
+
+    button:hover {
+      transform: scale(1.1);
+    }
+
+    /* Moving No Button */
+    #no {
+      background-color: #ff4d4d;
+      position: absolute;
+      animation: moveButton 2s infinite alternate;
+    }
+
+    @keyframes moveButton {
+      0% { top: 50%; left: 30%; }
+      25% { top: 30%; left: 50%; }
+      50% { top: 40%; left: 70%; }
+      75% { top: 60%; left: 20%; }
+      100% { top: 70%; left: 40%; }
+    }
+
+    /* Responsive */
+    @media (max-width: 600px) {
+      h1, h2 {
+        font-size: 1.5em;
+      }
+
+      button {
+        font-size: 16px;
+        padding: 15px 30px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Mashoora 💖</h1>
+    <h2>Will you be my Valentine, Mashoora? 💘</h2>
+    <button id="yes" onclick="yesClicked()">YES 😍</button>
+    <button id="no" onmouseover="moveButton()">NO 😏</button>
+  </div>
+
+  <script>
+    // Custom Message when Yes is Clicked
+    function yesClicked() {
+      document.body.innerHTML = `
+        <h1 style="margin-top:200px;">YAYYYY 😍💖</h1>
+        <p>You just made me the happiest person 🥰💫</p>
+        <p>Mashoora, I love you ❤️🌹</p>
+        <p>To my one and only, on this special day, I want you to know that loving you is the most beautiful part of my life. 💖✨</p>
+        <p>You bring so much joy, warmth, and light into my world, and my heart is yours completely. 🥰💫</p>
+        <p>Every day with you is a reminder of how lucky I am to have you, and today, I want to remind you just how deeply I love you. ❤️🌹</p>
+        <p>You are my everything, my heart, my soul—forever and always. 💞💫</p>
+        <p>I promise to make every moment with you unforgettable, today and for all the days to come. 💕🌟</p>
+      `;
+    }
+
+    // Move the NO button
+    function moveButton() {
+      const button = document.getElementById("no");
+      const x = Math.random() * (window.innerWidth - button.offsetWidth);
+      const y = Math.random() * (window.innerHeight - button.offsetHeight);
+      button.style.left = x + "px";
+      button.style.top = y + "px";
+      
+      // Change the sentence each time the user hovers over NO
+      const sentences = [
+        "Are you sure? 😏",
+        "You can’t escape this question 😜",
+        "No going back now! 😁",
+        "Will you regret this decision? 🤔",
+        "I’m still waiting... ⏳",
+        "It’s not too late to say YES ❤️"
+      ];
+
+      const randomSentence = sentences[Math.floor(Math.random() * sentences.length)];
+      button.innerHTML = randomSentence;
+    }
+  </script>
+</body>
+</html>
